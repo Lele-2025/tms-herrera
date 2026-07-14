@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 370" width="440" height="370">
+  <defs>
+    <style>
+      .navy   { fill: #123E78; }
+      .navyS  { stroke: #123E78; }
+      .gold   { fill: #F5B13B; }
+      .teal   { fill: #35B7C2; }
+      .wordmark { font-family: 'Poppins', Arial, Helvetica, sans-serif; font-weight: 800; fill: #123E78; }
+      .tagline  { font-family: 'Poppins', Arial, Helvetica, sans-serif; font-weight: 500; fill: #123E78; letter-spacing: 1.5px; }
+    </style>
+  </defs>
+
+  <!-- sun -->
+  <circle class="gold" cx="92" cy="72" r="27"/>
+
+  <!-- umbrella canopy -->
+  <path class="navy" d="M220 30
+    C 150 30, 100 78, 92 118
+    L 348 118
+    C 340 78, 290 30, 220 30 Z"/>
+  <!-- canopy scallop cuts (white) to suggest ribs -->
+  <path fill="#FFFFFF" d="M92 118 C104 128 118 128 130 118 L110 118 Z"/>
+  <path fill="#FFFFFF" d="M168 118 C180 130 196 130 208 118 L186 118 Z"/>
+  <path fill="#FFFFFF" d="M244 118 C256 130 272 130 284 118 L262 118 Z"/>
+  <path fill="#FFFFFF" d="M310 118 C320 128 334 128 346 118 L326 118 Z"/>
+  <!-- rib lines -->
+  <path class="navyS" fill="none" stroke-width="3" d="M220 34 L128 116 M220 34 L166 116 M220 34 L220 116 M220 34 L274 116 M220 34 L312 116"/>
+
+  <!-- pole -->
+  <rect class="navy" x="213" y="116" width="10" height="118" rx="3"/>
+  <path class="navy" d="M223 210 q26 4 30 26 q-18-10-30-8 Z"/>
+
+  <!-- lounge chair (lettino) -->
+  <g transform="translate(232,150)">
+    <path class="navy" d="M0 80 L10 80 L34 12 C 36 6, 44 2, 52 4 L74 10 C 80 12, 82 18, 80 24 C 78 30, 72 32, 66 30 L46 24 L22 84 L0 84 Z"/>
+    <rect class="navy" x="-4" y="78" width="90" height="8" rx="3"/>
+    <rect class="navy" x="2" y="86" width="6" height="18" rx="2"/>
+    <rect class="navy" x="78" y="86" width="6" height="18" rx="2"/>
+  </g>
+
+  <!-- wave ribbon -->
+  <path class="gold" d="M10 258 C 90 230, 170 288, 260 262 C 320 244, 380 258, 430 244
+    L 430 264 C 380 278, 320 264, 260 282 C 170 308, 90 250, 10 278 Z"/>
+  <path class="teal" d="M10 278 C 90 254, 170 306, 260 282 C 320 266, 380 278, 430 264
+    L 430 284 C 380 298, 320 286, 260 302 C 170 326, 90 270, 10 296 Z"/>
+
+  <!-- wordmark -->
+  <text x="220" y="360" text-anchor="middle" class="wordmark" font-size="86">lettino</text>
+</svg>

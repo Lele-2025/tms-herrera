@@ -1,0 +1,290 @@
+/* ==========================================================================
+   LETTINO — Splash / Welcome Screen
+   Mobile-first, rapporto 9:16, nessuno scroll, 60fps.
+   ========================================================================== */
+
+:root {
+  --blu:   #123E78;
+  --oro:   #F5B13B;
+  --bianco:#FFFFFF;
+
+  --btn-h: 58px;
+  --btn-w: 85%;
+  --btn-radius: 32px;
+
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+}
+
+* , *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;               /* nessuno scroll */
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--blu);
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* --------------------------------------------------------------------
+   CONTENITORE — rapporto 9:16, centrato, si adatta a qualsiasi device
+   -------------------------------------------------------------------- */
+.splash {
+  position: relative;
+  width: 100%;
+  height: 100dvh;                 /* fallback: 100vh sotto */
+  height: 100vh;
+  max-width: 100vw;
+  margin: 0 auto;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  isolation: isolate;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Su schermi larghi (desktop / tablet) mostriamo la schermata
+   come una "cornice" telefono in rapporto 9:16 perfettamente centrata. */
+@media (min-width: 560px) {
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0a1f3d;
+  }
+  .splash {
+    height: min(100vh, 960px);
+    width: calc(min(100vh, 960px) * 9 / 16);
+    max-width: 96vw;
+    border-radius: 36px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .55);
+    overflow: hidden;
+  }
+}
+
+/* --------------------------------------------------------------------
+   SFONDO — fotografia spiaggia fullscreen + overlay leggero
+   -------------------------------------------------------------------- */
+.bg-photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: url('assets/background.svg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  will-change: transform;
+  animation: seaDrift 15s ease-in-out infinite;
+}
+
+/* leggerissimo movimento del mare (molto delicato) */
+@keyframes seaDrift {
+  0%   { transform: scale(1.03) translate(0, 0); }
+  50%  { transform: scale(1.05) translate(-0.6%, 0.4%); }
+  100% { transform: scale(1.03) translate(0, 0); }
+}
+
+/* shimmer sottile sulla fascia del mare */
+.sea-shimmer {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  top: 42%;
+  height: 26%;
+  z-index: 1;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    100deg,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, .10) 40px,
+    rgba(255, 255, 255, 0) 90px
+  );
+  mix-blend-mode: overlay;
+  animation: shimmerDrift 15s ease-in-out infinite;
+}
+
+@keyframes shimmerDrift {
+  0%   { transform: translateX(0); }
+  50%  { transform: translateX(3%); }
+  100% { transform: translateX(0); }
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    rgba(0, 0, 0, .08),
+    rgba(0, 0, 0, .22)
+  );
+}
+
+/* --------------------------------------------------------------------
+   HEADER — logo + slogan, centrati
+   -------------------------------------------------------------------- */
+.header {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 24px;
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+.logo {
+  width: 220px;
+  height: auto;
+  max-width: 60%;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, .18));
+  opacity: 0;
+  transform: scale(.9);
+  animation: logoIn 700ms var(--ease-out) forwards;
+}
+
+@keyframes logoIn {
+  from { opacity: 0; transform: scale(.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.slogan {
+  margin: 10px 0 0;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: clamp(14px, 4vw, 17px);
+  color: var(--bianco);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .35);
+  letter-spacing: .2px;
+
+  opacity: 0;
+  animation: fadeUp 600ms var(--ease-out) 550ms forwards;
+}
+
+/* --------------------------------------------------------------------
+   MAIN — bottoni + registrazione
+   -------------------------------------------------------------------- */
+.main {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 0 0 28px;
+}
+
+.btn {
+  width: var(--btn-w);
+  max-width: 380px;
+  height: var(--btn-h);
+  border-radius: var(--btn-radius);
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 150ms ease, transform 120ms ease, background-color 150ms ease;
+  opacity: 0;
+}
+
+.btn:active {
+  transform: scale(.97);
+}
+
+.btn-primary {
+  background: var(--oro);
+  color: var(--bianco);
+  box-shadow: 0 12px 30px rgba(245, 177, 59, .35);
+  animation: fadeUp 600ms var(--ease-out) 850ms forwards;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.08);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--bianco);
+  border: 2px solid var(--bianco);
+  animation: fadeUp 600ms var(--ease-out) 1100ms forwards;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, .12);
+}
+
+.register-text {
+  margin: 4px 0 0;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--bianco);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, .3);
+
+  opacity: 0;
+  animation: fadeUp 600ms var(--ease-out) 1350ms forwards;
+}
+
+.register-link {
+  color: var(--oro);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.register-link:hover,
+.register-link:focus-visible {
+  text-decoration: underline;
+}
+
+.footer {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: env(safe-area-inset-bottom, 0px);
+}
+
+/* --------------------------------------------------------------------
+   ANIMAZIONE — fade-up condivisa, delay progressivo per elemento
+   -------------------------------------------------------------------- */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --------------------------------------------------------------------
+   ACCESSIBILITA' — rispetta le preferenze utente
+   -------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .bg-photo, .sea-shimmer, .logo, .slogan, .btn, .register-text {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* schermi molto bassi (landscape / notebook) evitano di far uscire i contenuti */
+@media (max-height: 560px) {
+  .logo { width: 160px; }
+  .btn { height: 50px; }
+  .main { gap: 10px; padding-bottom: 16px; }
+}

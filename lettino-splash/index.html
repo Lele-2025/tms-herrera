@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#123E78">
+  <meta name="description" content="Lettino — un click e sei al mare">
+  <title>lettino | un click e sei al mare</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="splash" id="splash">
+
+    <!-- fotografia di sfondo (sostituibile con assets/background.jpg) -->
+    <div class="bg-photo" aria-hidden="true"></div>
+    <div class="sea-shimmer" aria-hidden="true"></div>
+    <div class="overlay" aria-hidden="true"></div>
+
+    <header class="header">
+      <img
+        src="assets/logo.svg"
+        alt="Lettino"
+        class="logo"
+        id="logo"
+        width="220"
+        height="200">
+      <p class="slogan" id="slogan">un click e sei al mare</p>
+    </header>
+
+    <main class="main">
+      <button type="button" class="btn btn-primary" id="btnStart">
+        Inizia la tua giornata
+      </button>
+
+      <button type="button" class="btn btn-secondary" id="btnLogin">
+        Accedi
+      </button>
+
+      <p class="register-text" id="registerText">
+        Non hai un account? <a href="register.html" class="register-link">Registrati</a>
+      </p>
+    </main>
+
+    <footer class="footer"></footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

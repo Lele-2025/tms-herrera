@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1600" width="900" height="1600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"  stop-color="#0B6FB8"/>
+      <stop offset="45%" stop-color="#3AA0DE"/>
+      <stop offset="78%" stop-color="#BFE4F5"/>
+      <stop offset="100%" stop-color="#DCEFF7"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#0F93B0"/>
+      <stop offset="45%"  stop-color="#2BB4C2"/>
+      <stop offset="80%"  stop-color="#6FD3D0"/>
+      <stop offset="100%" stop-color="#A9E4DB"/>
+    </linearGradient>
+    <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#EFDBB2"/>
+      <stop offset="55%"  stop-color="#E3C892"/>
+      <stop offset="100%" stop-color="#C9A768"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="42%">
+      <stop offset="0%"  stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="60%" stop-color="#FFFFFF" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="umbrellaFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FBF4E3"/>
+      <stop offset="100%" stop-color="#E9D9B8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- sky -->
+  <rect x="0" y="0" width="900" height="760" fill="url(#sky)"/>
+
+  <!-- distant headland -->
+  <path d="M0 700 C 120 640, 260 660, 360 700 C 420 722, 470 706, 520 690 L520 760 L0 760 Z" fill="#4C7B6B" opacity="0.35"/>
+  <path d="M540 706 C 610 686, 690 700, 760 720 L900 700 L900 760 L540 760 Z" fill="#5A8A78" opacity="0.28"/>
+
+  <!-- sea -->
+  <rect x="0" y="700" width="900" height="420" fill="url(#sea)"/>
+  <path d="M0 706 C 150 690, 300 722, 450 706 C 600 690, 750 718, 900 704 L900 730 C750 744,600 716,450 732 C300 748,150 716,0 732 Z" fill="#FFFFFF" opacity="0.25"/>
+  <path d="M0 800 C 180 782, 340 812, 520 796 C 660 784, 780 806, 900 792 L900 812 C780 826,660 804,520 816 C340 832,180 802,0 820 Z" fill="#FFFFFF" opacity="0.18"/>
+  <g fill="#FFFFFF" opacity="0.5">
+    <circle cx="120" cy="760" r="2.5"/><circle cx="260" cy="790" r="2"/><circle cx="400" cy="750" r="3"/>
+    <circle cx="560" cy="800" r="2"/><circle cx="700" cy="770" r="2.5"/><circle cx="820" cy="810" r="2"/>
+    <circle cx="180" cy="900" r="2.5"/><circle cx="480" cy="880" r="2"/><circle cx="760" cy="900" r="2.5"/>
+  </g>
+
+  <!-- sand -->
+  <path d="M0 1080 C 200 1050, 400 1110, 620 1070 C 740 1050, 820 1080, 900 1060 L900 1600 L0 1600 Z" fill="url(#sand)"/>
+  <g fill="#B08C52" opacity="0.25">
+    <ellipse cx="150" cy="1300" rx="70" ry="10"/>
+    <ellipse cx="500" cy="1420" rx="90" ry="12"/>
+    <ellipse cx="750" cy="1250" rx="60" ry="9"/>
+  </g>
+
+  <!-- palm fronds, top-right -->
+  <g opacity="0.9">
+    <path d="M900 0 C 760 60, 660 150, 620 260 C 700 200, 780 150, 900 130 Z" fill="#1E5B3C"/>
+    <path d="M900 0 C 800 30, 720 110, 700 220 C 760 150, 830 100, 900 80 Z" fill="#2C7A4E"/>
+    <path d="M900 40 C 820 90, 780 170, 780 260 C 830 190, 870 140, 900 110 Z" fill="#245F42"/>
+    <path d="M900 0 C 840 20, 800 70, 800 140 C 850 90, 880 50, 900 20 Z" fill="#3A8F5C"/>
+  </g>
+
+  <!-- center glow behind logo -->
+  <ellipse cx="450" cy="740" rx="380" ry="430" fill="url(#glow)"/>
+
+  <!-- umbrellas + loungers, bottom-right, layered perspective -->
+  <g transform="translate(620,1020)">
+    <ellipse cx="0" cy="230" rx="150" ry="16" fill="#000000" opacity="0.10"/>
+    <rect x="-4" y="30" width="8" height="205" rx="3" fill="#8A6B45"/>
+    <path d="M-150 30 C -150 -55, -50 -95, 0 -95 C 50 -95, 150 -55, 150 30 Z" fill="url(#umbrellaFill)"/>
+    <path d="M-150 30 C -110 45,-40 45,0 30 C 40 45,110 45,150 30" fill="none" stroke="#D8C39A" stroke-width="4"/>
+    <path d="M0 -95 L-150 30 M0 -95 L-75 15 M0 -95 L0 32 M0 -95 L75 15 M0 -95 L150 30" stroke="#D8C39A" stroke-width="3" fill="none" opacity="0.6"/>
+  </g>
+
+  <g transform="translate(370,1110) scale(0.82)">
+    <ellipse cx="0" cy="230" rx="150" ry="16" fill="#000000" opacity="0.10"/>
+    <rect x="-4" y="30" width="8" height="205" rx="3" fill="#8A6B45"/>
+    <path d="M-150 30 C -150 -55, -50 -95, 0 -95 C 50 -95, 150 -55, 150 30 Z" fill="url(#umbrellaFill)"/>
+    <path d="M-150 30 C -110 45,-40 45,0 30 C 40 45,110 45,150 30" fill="none" stroke="#D8C39A" stroke-width="4"/>
+    <path d="M0 -95 L-150 30 M0 -95 L-75 15 M0 -95 L0 32 M0 -95 L75 15 M0 -95 L150 30" stroke="#D8C39A" stroke-width="3" fill="none" opacity="0.6"/>
+  </g>
+
+  <!-- loungers: solo un accenno visibile ai bordi, per lasciare la sabbia libera dietro ai pulsanti -->
+  <g transform="translate(560,1260)">
+    <rect x="-160" y="0" width="330" height="70" rx="14" fill="#EDE2CC"/>
+    <rect x="-170" y="60" width="10" height="40" fill="#8A6B45"/>
+    <rect x="150" y="60" width="10" height="40" fill="#8A6B45"/>
+    <path d="M120 0 C 150 -55, 150 -95, 105 -95 L20 -95 L10 0 Z" fill="#EDE2CC"/>
+    <ellipse cx="-70" cy="35" rx="42" ry="18" fill="#F6EFDE"/>
+  </g>
+  <g transform="translate(-40,1330) scale(0.85)">
+    <rect x="-160" y="0" width="330" height="70" rx="14" fill="#E8DBBF"/>
+    <rect x="-170" y="60" width="10" height="40" fill="#8A6B45"/>
+    <rect x="150" y="60" width="10" height="40" fill="#8A6B45"/>
+    <path d="M120 0 C 150 -55, 150 -95, 105 -95 L20 -95 L10 0 Z" fill="#E8DBBF"/>
+  </g>
+</svg>
